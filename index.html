@@ -1024,8 +1024,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);padding:56px 0 24px}
           <input type="hidden" name="lead_source_page" id="leadSourcePage" value="">
           <input type="checkbox" name="botcheck" style="display:none">
           <input type="text" name="name" placeholder="您的姓名" required>
-          <input type="tel" name="phone" placeholder="联系电话（手机 / 国际号码）">
-          <input type="email" name="email" placeholder="邮箱（电话和邮箱至少填一项）">
+          <input type="tel" name="phone" placeholder="联系电话（选填，手机 / 国际号码）" autocomplete="tel">
+          <input type="email" name="email" placeholder="邮箱（必填）" autocomplete="email" required>
           <select name="service">
             <option value="">请选择服务类型</option>
             <option>涉外继承</option>
@@ -1167,8 +1167,6 @@ document.addEventListener('DOMContentLoaded', function() {
       if (typeof window.zhaoTrackFormEvent === "function") {
         window.zhaoTrackFormEvent("form_submit_attempt", "contact_form_zh");
       }
-      var phoneEl = contactForm.querySelector("input[name=phone]");
-      var mailEl = contactForm.querySelector("input[name=email]");
       var sourceEl = document.getElementById("leadSourcePage");
       if (sourceEl) {
         var leadSource = window.location.pathname;
@@ -1176,16 +1174,6 @@ document.addEventListener('DOMContentLoaded', function() {
           leadSource = sessionStorage.getItem("zh_lead_source") || leadSource;
         } catch (e) {}
         sourceEl.value = leadSource;
-      }
-      if (phoneEl && mailEl && !phoneEl.value.trim() && !mailEl.value.trim()) {
-        if (typeof window.zhaoTrackFormEvent === "function") {
-          window.zhaoTrackFormEvent("form_validation_error", "contact_form_zh", {
-            error_type: "missing_contact"
-          });
-        }
-        alert("请至少留一个联系方式：电话或邮箱，方便我们回复您。");
-        phoneEl.focus();
-        return;
       }
       var btn = contactForm.querySelector("button[type=submit]");
       btn.disabled = true;

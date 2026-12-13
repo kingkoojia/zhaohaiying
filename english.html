@@ -1227,8 +1227,8 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);padding:56px 0 24px}
   <input type="hidden" name="from_name" value="Zhao Haiying Law Website">
   <input type="checkbox" name="botcheck" style="display:none">
   <input type="text" name="name" placeholder="Your Name" required>
-  <input type="tel" name="phone" placeholder="Phone (including country code)">
-  <input type="email" name="email" placeholder="Email (phone or email, at least one)">
+  <input type="tel" name="phone" placeholder="Phone (optional, including country code)" autocomplete="tel">
+  <input type="email" name="email" placeholder="Email (required)" autocomplete="email" required>
   <select name="service">
     <option value="">Select Service Type</option>
     <option>Cross-Border Inheritance</option>
@@ -1353,13 +1353,6 @@ document.addEventListener('DOMContentLoaded', function() {
   if (contactForm) {
     contactForm.addEventListener('submit', function(e) {
       e.preventDefault();
-      var phoneEl = contactForm.querySelector('input[name=phone]');
-      var mailEl = contactForm.querySelector('input[name=email]');
-      if (phoneEl && mailEl && !phoneEl.value.trim() && !mailEl.value.trim()) {
-        alert('Please leave at least one way to reach you: phone or email.');
-        phoneEl.focus();
-        return;
-      }
       var btn = contactForm.querySelector('button[type=submit]');
       btn.disabled = true;
       btn.textContent = 'Submitting...';
