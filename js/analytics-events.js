@@ -51,7 +51,11 @@
       sendEvent("phone_click", params);
     } else if (href.indexOf("mailto:") === 0) {
       sendEvent("email_click", params);
-    } else if (link.id === "wechatBtn") {
+    } else if (
+      link.id === "wechatBtn" ||
+      link.classList.contains("wechat-copy") ||
+      href.indexOf("#wechat-contact") !== -1
+    ) {
       sendEvent("wechat_click", params);
     } else if (href.indexOf("#contact") !== -1) {
       sendEvent("consultation_click", params);
