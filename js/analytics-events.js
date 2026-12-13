@@ -101,4 +101,19 @@
       )
     );
   };
+
+  window.zhaoTrackFormEvent = function (eventName, formName, extraParams) {
+    sendEvent(
+      eventName,
+      Object.assign(
+        {
+          form_name: formName,
+          method: "form",
+          lead_source_page: getLeadSourcePage()
+        },
+        getPageParams(),
+        extraParams || {}
+      )
+    );
+  };
 })();

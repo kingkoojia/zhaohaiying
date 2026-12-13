@@ -1163,9 +1163,17 @@ document.addEventListener('DOMContentLoaded', function() {
   if (contactForm) {
     contactForm.addEventListener("submit", function(e) {
       e.preventDefault();
+      if (typeof window.zhaoTrackFormEvent === "function") {
+        window.zhaoTrackFormEvent("form_submit_attempt", "contact_form_zh");
+      }
       var phoneEl = contactForm.querySelector("input[name=phone]");
       var mailEl = contactForm.querySelector("input[name=email]");
       if (phoneEl && mailEl && !phoneEl.value.trim() && !mailEl.value.trim()) {
+        if (typeof window.zhaoTrackFormEvent === "function") {
+          window.zhaoTrackFormEvent("form_validation_error", "contact_form_zh", {
+            error_type: "missing_contact"
+          });
+        }
         alert("请至少留一个联系方式：电话或邮箱，方便我们回复您。");
         phoneEl.focus();
         return;
@@ -1186,12 +1194,22 @@ document.addEventListener('DOMContentLoaded', function() {
           } else {
             btn.disabled = false;
             btn.textContent = "提交咨询";
+            if (typeof window.zhaoTrackFormEvent === "function") {
+              window.zhaoTrackFormEvent("form_submit_error", "contact_form_zh", {
+                error_type: "server_rejected"
+              });
+            }
             alert("提交失败，请发送邮件至 zhaohaiying@lantai.cn");
           }
         })
         .catch(function() {
           btn.disabled = false;
           btn.textContent = "提交咨询";
+          if (typeof window.zhaoTrackFormEvent === "function") {
+            window.zhaoTrackFormEvent("form_submit_error", "contact_form_zh", {
+              error_type: "network_error"
+            });
+          }
           alert("网络错误，请发送邮件至 zhaohaiying@lantai.cn");
         });
     });
