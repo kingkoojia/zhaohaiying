@@ -296,7 +296,7 @@ header.scrolled{box-shadow:0 2px 30px rgba(0,0,0,.08)}
 .nav-links a{font-size:.9rem;color:var(--text);font-weight:500;position:relative;padding:4px 0}
 .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--gold);transition:var(--transition);border-radius:1px}
 .nav-links a:hover::after,.nav-links a.active::after{width:100%}
-.nav-cta{background:var(--navy);color:var(--white)!important;padding:8px 20px!important;border-radius:var(--radius);font-weight:600}
+.nav-cta{background:var(--navy);color:var(--white)!important;padding:8px 20px!important;border-radius:var(--radius);font-weight:600;white-space:nowrap}
 .nav-cta::after{display:none!important}
 .nav-cta:hover{background:var(--navy-light)!important}
       <span class="lang-switch"><a href="/" onclick="document.cookie='lang_choice=zh;path=/;max-age=31536000'">中文</a></span>
@@ -513,7 +513,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);padding:56px 0 24px}
 /* ==========================================
    🖥️ 小电脑屏幕：顶栏两行布局（Logo在上，导航在下）
    ========================================== */
-@media (min-width: 769px) and (max-width: 1100px) {
+@media (min-width: 769px) and (max-width: 1150px) {
   .nav-inner {
     flex-wrap: wrap !important;
     height: auto;
@@ -549,7 +549,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);padding:56px 0 24px}
   }
 }
 
-@media (min-width: 1101px) {
+@media (min-width: 1151px) {
   .nav-inner {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -559,6 +559,11 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);padding:56px 0 24px}
     display: flex !important;
     flex-wrap: nowrap !important;
     flex-shrink: 1;
+  }
+}
+@media (min-width: 1151px) and (max-width: 1366px) {
+  .nav-links {
+    gap: .8rem !important;
   }
 }
 </style>
@@ -705,7 +710,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);padding:56px 0 24px}
       <a href="#faq">FAQ</a>
       <a href="#testimonials">Testimonials</a>
       <a href="#wechat-contact">Contact</a>
-      <a href="#wechat-contact" class="nav-cta">WeChat</a>
+      <a href="#wechat-contact" class="nav-cta">Consult a Lawyer</a>
       <span class="lang-switch"><a href="/" onclick="document.cookie='lang_choice=zh;path=/;max-age=31536000'">中文</a></span>
     </nav>
   </div>
@@ -720,7 +725,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);padding:56px 0 24px}
       <p>Whether you are a foreign national or overseas Chinese looking to invest in China, inherit assets from a family member, liquidate Chinese assets and transfer funds abroad, or facing unexpected legal risks — we provide professional, compliant, and trustworthy cross-border legal services.</p>
       <p class="hero-scope">Based in Shanghai, serving clients with property and asset matters across China.</p>
       <div class="hero-actions">
-        <a href="#wechat-contact" class="btn btn-primary">Message WeChat</a>
+        <a href="#wechat-contact" class="btn btn-primary">Consult a Lawyer</a>
         <a href="#services" class="btn btn-outline">Our Services</a>
       </div>
 <div class="hero-tiles">
